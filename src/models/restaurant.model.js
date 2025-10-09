@@ -12,7 +12,8 @@ const RestaurantSchema = new mongoose.Schema(
     description: { type: String, default: '' },
     recommendedMenu: { type: [String], default: [] },
     likes: { type: Number, default: 0 },
-    image: { type: String, default: '' }
+    image: { type: String, default: '' },
+    submissionId: { type: Number, index: true }  // submission과 연결하기 위한 필드
   },
   {
     timestamps: true,

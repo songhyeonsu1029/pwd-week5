@@ -47,17 +47,18 @@ exports.create = asyncHandler(async (req, res) => {
 });
 
 exports.update = asyncHandler(async (req, res) => {
-  const payload = {
-    restaurantName: req.body.restaurantName,
-    category: req.body.category,
-    location: req.body.location,
-    priceRange: req.body.priceRange,
-    recommendedMenu: Array.isArray(req.body.recommendedMenu) ? req.body.recommendedMenu : undefined,
-    review: req.body.review,
-    submitterName: req.body.submitterName,
-    submitterEmail: req.body.submitterEmail,
-    status: req.body.status,
-  };
+  // undefined 값 제거 - 실제로 전달된 필드만 업데이트
+  const payload = {};
+  if (req.body.restaurantName !== undefined) payload.restaurantName = req.body.restaurantName;
+  if (req.body.category !== undefined) payload.category = req.body.category;
+  if (req.body.location !== undefined) payload.location = req.body.location;
+  if (req.body.priceRange !== undefined) payload.priceRange = req.body.priceRange;
+  if (Array.isArray(req.body.recommendedMenu)) payload.recommendedMenu = req.body.recommendedMenu;
+  if (req.body.review !== undefined) payload.review = req.body.review;
+  if (req.body.submitterName !== undefined) payload.submitterName = req.body.submitterName;
+  if (req.body.submitterEmail !== undefined) payload.submitterEmail = req.body.submitterEmail;
+  if (req.body.status !== undefined) payload.status = req.body.status;
+
   const updated = await submissionsService.updateSubmission(req.params.id, payload);
   if (!updated) return res.status(404).json({ error: { message: 'Submission not found' } });
   res.json({ data: updated });

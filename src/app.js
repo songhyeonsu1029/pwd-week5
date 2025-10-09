@@ -14,6 +14,16 @@ function createApp() {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
+  // Request logging middleware
+  app.use((req, res, next) => {
+    const timestamp = new Date().toISOString();
+    console.log(`[${timestamp}] ${req.method} ${req.path}`);
+    if (req.method === 'PUT' || req.method === 'POST') {
+      console.log(`  Body:`, JSON.stringify(req.body));
+    }
+    next();
+  });
+
   app.get('/health', (req, res) => {
     const state = mongoose.connection.readyState; // 0=disconnected,1=connected,2=connecting,3=disconnecting
     res.json({ status: 'ok', db: state });
